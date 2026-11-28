@@ -71,7 +71,6 @@ function ClickedReadOnlyMultilineEditBox.EditBox_OnTextChanged(frame)
 	self.editBox:SetText(self.text)
 end
 
---- @return ClickedReadOnlyMultilineEditBox
 local function Constructor()
 	--- @class ClickedReadOnlyMultilineEditBox
 	local widget = AceGUI:Create("ClickedMultiLineEditBox")
@@ -87,8 +86,7 @@ local function Constructor()
 
 	widget.DisableButton = nil
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsWidget(widget) --[[@as ClickedReadOnlyMultilineEditBox]]
+	return AceGUI:RegisterAsWidget(widget)
 end
 
 AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION)

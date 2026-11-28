@@ -99,7 +99,6 @@ function ClickedHorizontalIcon.Frame_OnClick(frame, button)
 	AceGUI:ClearFocus()
 end
 
---- @return ClickedHorizontalIcon
 local function Constructor()
 	--- @class ClickedHorizontalIcon
 	local widget = {}
@@ -132,8 +131,7 @@ local function Constructor()
 		widget[method] = func
 	end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsWidget(widget) --[[@as ClickedHorizontalIcon]]
+	return AceGUI:RegisterAsWidget(widget)
 end
 
 AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION)

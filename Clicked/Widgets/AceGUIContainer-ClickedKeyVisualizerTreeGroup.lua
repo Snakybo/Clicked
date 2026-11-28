@@ -68,7 +68,7 @@ end
 --[[-----------------------------------------------------------------------------
 Constructor
 -------------------------------------------------------------------------------]]
---- @return ClickedKeyVisualizerTreeGroup
+
 local function Constructor()
 	--- @class ClickedKeyVisualizerTreeGroup
 	local widget = AceGUI:Create("TreeGroup")
@@ -79,8 +79,7 @@ local function Constructor()
 		widget[method] = func
 	end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsContainer(widget) --[[@as ClickedKeyVisualizerTreeGroup]]
+	return AceGUI:RegisterAsContainer(widget)
 end
 
 AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION)

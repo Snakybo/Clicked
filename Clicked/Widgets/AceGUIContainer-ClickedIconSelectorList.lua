@@ -348,7 +348,7 @@ end
 --[[-----------------------------------------------------------------------------
 Constructor
 -------------------------------------------------------------------------------]]
---- @return ClickedIconSelectorList
+
 local function Constructor()
 	--- @class ClickedIconSelectorList
 	local widget = {}
@@ -393,14 +393,16 @@ local function Constructor()
 
 	-- Respect ElvUI skinning
 	if C_AddOns.GetAddOnEnableState("ElvUI", UnitName("player")) > 0 and ElvUI ~= nil then
-		--- @diagnostic disable-next-line: unknown-local-type
+		--- @diagnostic disable: unknown-local-type
+
 		local E = unpack(ElvUI);
 
 		if E and E.private.skins and E.private.skins.ace3Enable then
-			--- @diagnostic disable-next-line: unknown-local-type
 			local S = E:GetModule("Skins")
 			S:HandleScrollBar(scrollbar)
 		end
+
+		--- @diagnostic enable: unknown-local-type
 	end
 
 	widget.frame = frame
@@ -416,8 +418,7 @@ local function Constructor()
 		widget[method] = func
 	end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsContainer(widget) --[[@as ClickedIconSelectorList]]
+	return AceGUI:RegisterAsContainer(widget)
 end
 
 AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION)

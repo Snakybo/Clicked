@@ -622,8 +622,7 @@ local function Constructor()
 		widget[method] = func
 	end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsWidget(widget) --[[@as ClickedBindingImportList]]
+	return AceGUI:RegisterAsWidget(widget)
 end
 
 AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION)

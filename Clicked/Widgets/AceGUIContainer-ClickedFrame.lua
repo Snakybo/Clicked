@@ -121,7 +121,6 @@ end
 Constructor
 -------------------------------------------------------------------------------]]
 
---- @return ClickedFrame
 local function Constructor()
 	--- @class ClickedFrame
 	local widget = AceGUI:Create("Frame")
@@ -137,8 +136,7 @@ local function Constructor()
 		widget[method] = func
 	end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsContainer(widget) --[[@as ClickedFrame]]
+	return AceGUI:RegisterAsContainer(widget)
 end
 
 AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION)

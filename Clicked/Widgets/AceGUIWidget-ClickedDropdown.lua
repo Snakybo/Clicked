@@ -52,11 +52,10 @@ function ClickedDropdown:SetLabelColor(color)
 	self.label:SetTextColor(color:GetRGBA())
 end
 
---- @return fun(table: AceGUIDropdownItemBase[], i?: integer): number, AceGUIDropdownItemBase
---- @return AceGUIDropdownItemBase[]
---- @return number
+---@return fun(table: AceGUIDropdownPulloutItem[], i?: integer): number, AceGUIDropdownItemToggle|AceGUIDropdownItemHeader|AceGUIDropdownItemExecute|AceGUIDropdownItemMenu|AceGUIDropdownItemSeparator
+---@return (AceGUIDropdownItemToggle | AceGUIDropdownItemHeader | AceGUIDropdownItemExecute | AceGUIDropdownItemMenu | AceGUIDropdownItemSeparator)[]
+---@return number
 function ClickedDropdown:IterateItems()
-	--- @diagnostic disable-next-line: unknown-return-type
 	return self.pullout:IterateItems()
 end
 
@@ -64,7 +63,6 @@ end
 Constructor
 -------------------------------------------------------------------------------]]
 
---- @return ClickedDropdown
 local function Constructor()
 	--- @class ClickedDropdown
 	local widget = AceGUI:Create("Dropdown")
@@ -75,8 +73,7 @@ local function Constructor()
 		widget[method] = func
 	end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsWidget(widget) --[[@as ClickedDropdown]]
+	return AceGUI:RegisterAsWidget(widget)
 end
 
 AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION)

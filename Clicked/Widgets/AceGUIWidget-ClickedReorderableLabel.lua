@@ -233,7 +233,6 @@ function ClickedReorderableLabel.Down_OnClick(frame)
 	AceGUI:ClearFocus()
 end
 
---- @return ClickedReorderableLabel
 local function Constructor()
 	--- @class ClickedReorderableLabel
 	local widget = {}
@@ -279,8 +278,7 @@ local function Constructor()
 		widget[method] = func
 	end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsWidget(widget) --[[@as ClickedReorderableLabel]]
+	return AceGUI:RegisterAsWidget(widget)
 end
 
 AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION)

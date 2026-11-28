@@ -645,9 +645,9 @@ end
 
 --- Check if an object is `nil` or has a length of `0`.
 ---
---- @param value? any
+--- @generic T
+--- @param value? T
 --- @return boolean
---- @diagnostic disable-next-line: unknown-param-type
 function Addon:IsNilOrEmpty(value)
 	if value == nil then
 		return true

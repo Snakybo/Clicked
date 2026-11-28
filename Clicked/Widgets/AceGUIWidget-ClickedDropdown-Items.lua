@@ -142,7 +142,6 @@ do
 		self:Fire("OnValueChanged", self.value)
 	end
 
-	--- @return ClickedBlackListDropdownItem
 	local function Constructor()
 		--- @class ClickedBlackListDropdownItem
 		local widget = IBLib:GetItemBase().Create(TYPE)
@@ -165,8 +164,7 @@ do
 			widget[method] = func
 		end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-		return AceGUI:RegisterAsWidget(widget) --[[@as ClickedBlackListDropdownItem]]
+		return AceGUI:RegisterAsWidget(widget)
 	end
 
 	AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION + IBLib:GetItemBase().version)

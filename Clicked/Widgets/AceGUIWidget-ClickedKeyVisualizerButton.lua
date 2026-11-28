@@ -129,7 +129,6 @@ end
 Constructor
 -------------------------------------------------------------------------------]]
 
---- @return ClickedKeyVisualizerButton
 local function Constructor()
 	--- @class ClickedKeyVisualizerButton
 	local widget = {}
@@ -197,8 +196,7 @@ local function Constructor()
 		widget[method] = func
 	end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsWidget(widget) --[[@as ClickedKeyVisualizerButton]]
+	return AceGUI:RegisterAsWidget(widget)
 end
 
 --- @param content Frame&{ obj: AceGUIWidget&{ LayoutFinished: fun(self: AceGUIWidget, totalWidth: number, totalHeight: number)? } }

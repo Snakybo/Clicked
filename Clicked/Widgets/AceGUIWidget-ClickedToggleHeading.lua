@@ -144,7 +144,6 @@ function ClickedToggleHeading.Frame_OnMouseUp(frame)
 	end
 end
 
---- @return ClickedToggleHeading
 local function Constructor()
 	--- @class ClickedToggleHeading
 	local widget = {}
@@ -222,8 +221,7 @@ local function Constructor()
 		widget[method] = func
 	end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsWidget(widget) --[[@as ClickedToggleHeading]]
+	return AceGUI:RegisterAsWidget(widget)
 end
 
 

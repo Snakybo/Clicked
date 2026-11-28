@@ -201,7 +201,6 @@ function ClickedSearchBox.EditBox_OnLeave(frame)
 	end
 end
 
---- @return ClickedSearchBox
 local function Constructor()
 	--- @class ClickedSearchBox
 	local widget = AceGUI:Create("EditBox")
@@ -221,8 +220,7 @@ local function Constructor()
 		widget[method] = func
 	end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsWidget(widget) --[[@as ClickedSearchBox]]
+	return AceGUI:RegisterAsWidget(widget)
 end
 
 AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION)

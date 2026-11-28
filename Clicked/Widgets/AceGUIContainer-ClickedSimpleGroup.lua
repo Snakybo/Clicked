@@ -39,14 +39,13 @@ end
 --[[-----------------------------------------------------------------------------
 Constructor
 -------------------------------------------------------------------------------]]
---- @return ClickedSimpleGroup
+
 local function Constructor()
 	--- @class ClickedSimpleGroup
 	local widget = AceGUI:Create("SimpleGroup")
 	widget.type = TYPE
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsContainer(widget) --[[@as ClickedSimpleGroup]]
+	return AceGUI:RegisterAsContainer(widget)
 end
 
 AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION)

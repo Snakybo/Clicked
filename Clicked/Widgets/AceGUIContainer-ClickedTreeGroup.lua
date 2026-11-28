@@ -1053,7 +1053,6 @@ local PaneBackdrop  = {
 	insets = { left = 3, right = 3, top = 5, bottom = 3 }
 }
 
---- @return ClickedTreeGroup
 local function Constructor()
 	--- @class ClickedTreeGroup
 	local widget = {}
@@ -1114,8 +1113,7 @@ local function Constructor()
 		widget[method] = func
 	end
 
-	--- TEMP: This cast can be removed once https://github.com/TradeSkillMaster/wowlua-ls/pull/65 is merged
-	return AceGUI:RegisterAsContainer(widget) --[[@as ClickedTreeGroup]]
+	return AceGUI:RegisterAsContainer(widget)
 end
 
 AceGUI:RegisterWidgetType(TYPE, Constructor, VERSION)
