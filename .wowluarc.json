@@ -1,5 +1,6 @@
 {
 	"addonRoot": true,
+	"ignore": ["docs/"],
 	"library": ["Clicked/Libs/"],
 	"diagnostics": {
 		"enable": [

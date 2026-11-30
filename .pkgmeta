@@ -12,6 +12,7 @@ ignore:
   - RECENT_CHANGES.md
   - Definitions.lua
   - Polyfill.lua
+  - docs/
 
 manual-changelog:
   filename: RECENT_CHANGES.md
