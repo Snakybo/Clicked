@@ -170,6 +170,10 @@ end
 --- @protected
 --- @param frame EditBox&InputBoxTemplate&{obj: ClickedSearchBox}
 function ClickedSearchBox.EditBox_OnTextChanged(frame)
+	if frame:IsInIMECompositionMode() then
+		return
+	end
+
 	local self = frame.obj
 	local value = string.trim(frame:GetText())
 

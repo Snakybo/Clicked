@@ -17,39 +17,48 @@
 --- @class Addon
 local Addon = select(2, ...)
 
---- @type table<string,table<integer,string>>
+--- @type table<string,string[]>
 local characterCache = {}
---- @type table<string,integer>
-local byteCache = {}
 --- @type table<string,table<string,number>>
 local averageCache = {}
 
+--- Split a UTF-8 string into an array of UTF-8 characters.
+---
 --- @param str string
---- @param index integer
---- @return string
-local function CharAt(str, index)
-	if characterCache[str] == nil then
-		characterCache[str] = {}
+--- @return string[]
+local function GetCharacters(str)
+	local chars = characterCache[str]
+	if chars ~= nil then
+		return chars
 	end
 
-	if characterCache[str][index] == nil then
-		characterCache[str][index] = Addon:CharAt(str, index)
+	chars = {}
+
+	local length = #str
+	local byteIndex = 1
+	local count = 0
+
+	while byteIndex <= length do
+		local byte = string.byte(str, byteIndex)
+		local charLength = 1
+
+		if byte ~= nil then
+			if byte >= 0xF0 then
+				charLength = 4
+			elseif byte >= 0xE0 then
+				charLength = 3
+			elseif byte >= 0xC0 then
+				charLength = 2
+			end
+		end
+
+		count = count + 1
+		chars[count] = string.sub(str, byteIndex, byteIndex + charLength - 1)
+		byteIndex = byteIndex + charLength
 	end
 
-	return characterCache[str][index]
-end
-
---- @param str string
---- @param index integer
---- @return integer
-local function ByteAt(str, index)
-	local char = CharAt(str, index)
-
-	if byteCache[char] == nil then
-		byteCache[char] = string.byte(char)
-	end
-
-	return byteCache[char]
+	characterCache[str] = chars
+	return chars
 end
 
 --- @param input number[]
@@ -94,26 +103,26 @@ do
 		end
 	end
 
-	--- Find the longest common subsequence by backtracking over the specified strings.
+	--- Find the longest common subsequence by backtracking over the specified character arrays.
 	---
-	--- @param source string
-	--- @param target string
+	--- @param sourceChars string[]
+	--- @param targetChars string[]
 	--- @param i integer
 	--- @param j integer
 	--- @return string
-	local function Backtrack(source, target, i, j)
+	local function Backtrack(sourceChars, targetChars, i, j)
 		if i == 0 or j == 0 then
 			return ""
 		end
 
-		if ByteAt(source, i) == ByteAt(target, j) then
-			return Backtrack(source, target, i - 1, j - 1) .. CharAt(source, i)
+		if sourceChars[i] == targetChars[j] then
+			return Backtrack(sourceChars, targetChars, i - 1, j - 1) .. sourceChars[i]
 		end
 
 		if matrix[i][j - 1] > matrix[i - 1][j] then
-			return Backtrack(source, target, i, j - 1)
+			return Backtrack(sourceChars, targetChars, i, j - 1)
 		else
-			return Backtrack(source, target, i - 1, j)
+			return Backtrack(sourceChars, targetChars, i - 1, j)
 		end
 	end
 
@@ -125,8 +134,11 @@ do
 	--- @param targetLength integer?
 	--- @return string
 	function StringUtils:LongestCommonSubsequence(source, target, sourceLength, targetLength)
-		sourceLength = sourceLength or strlenutf8(source)
-		targetLength = targetLength or strlenutf8(target)
+		local sourceChars = GetCharacters(source)
+		local targetChars = GetCharacters(target)
+
+		sourceLength = sourceLength or #sourceChars
+		targetLength = targetLength or #targetChars
 
 		if sourceLength == 0 or targetLength == 0 then
 			return ""
@@ -140,7 +152,7 @@ do
 
 		for i = 1, sourceLength do
 			for j = 1, targetLength do
-				if ByteAt(source, i) == ByteAt(target, j) then
+				if sourceChars[i] == targetChars[j] then
 					matrix[i][j] = matrix[i - 1][j - 1] + 1
 				else
 					local insertion = matrix[i][j - 1]
@@ -151,7 +163,7 @@ do
 			end
 		end
 
-		return Backtrack(source, target, sourceLength, targetLength)
+		return Backtrack(sourceChars, targetChars, sourceLength, targetLength)
 	end
 end
 
@@ -192,8 +204,11 @@ do
 	--- @param targetLength integer?
 	--- @return integer
 	function StringUtils:LevenshteinDistance(source, target, sourceLength, targetLength)
-		sourceLength = sourceLength or strlenutf8(source)
-		targetLength = targetLength or strlenutf8(target)
+		local sourceChars = GetCharacters(source)
+		local targetChars = GetCharacters(target)
+
+		sourceLength = sourceLength or #sourceChars
+		targetLength = targetLength or #targetChars
 
 		if sourceLength == 0 then
 			return targetLength
@@ -211,7 +226,7 @@ do
 
 		for i = 1, sourceLength do
 			for j = 1, targetLength do
-				if ByteAt(source, i) == ByteAt(target, j) then
+				if sourceChars[i] == targetChars[j] then
 					matrix[i][j] = matrix[i - 1][j - 1]
 				else
 					local insertion = matrix[i][j - 1] + 1
@@ -259,8 +274,11 @@ do
 	---@param targetLength integer?
 	---@return integer
 	function StringUtils:HammingDistance(source, target, sourceLength, targetLength)
-		sourceLength = sourceLength or strlenutf8(source)
-		targetLength = targetLength or strlenutf8(target)
+		local sourceChars = GetCharacters(source)
+		local targetChars = GetCharacters(target)
+
+		sourceLength = sourceLength or #sourceChars
+		targetLength = targetLength or #targetChars
 
 		if sourceLength ~= targetLength then
 			return 99999
@@ -269,7 +287,7 @@ do
 		local distance = 0
 
 		for i = 1, sourceLength do
-			if ByteAt(source, i) ~= ByteAt(target, i) then
+			if sourceChars[i] ~= targetChars[i] then
 				distance = distance + 1
 			end
 		end
@@ -291,12 +309,14 @@ function StringUtils:GetAverageDistance(source, target, caseSensitive)
 	end
 
 	local results = {}
-	local sourceLength = strlenutf8(source)
-	local targetLength = strlenutf8(target)
+	local sourceChars = GetCharacters(source)
+	local targetChars = GetCharacters(target)
+	local sourceLength = #sourceChars
+	local targetLength = #targetChars
 
 	-- Performance optimization, this will make scoring less accurate if the source string is longer than the target string, but it will be much faster
 	if sourceLength > targetLength then
-		source = string.sub(source, 1, targetLength)
+		source = table.concat(sourceChars, "", 1, targetLength)
 		sourceLength = targetLength
 	end
 
@@ -316,7 +336,7 @@ function StringUtils:GetAverageDistance(source, target, caseSensitive)
 	do
 		local subsequence = self:LongestCommonSubsequence(source, target, sourceLength, targetLength)
 		local length = math.min(sourceLength, targetLength)
-		local weight = 1 - (strlenutf8(subsequence) / length)
+		local weight = length == 0 and (sourceLength == targetLength and 0 or 1) or (1 - (strlenutf8(subsequence) / length))
 
 		table.insert(results, weight)
 	end
