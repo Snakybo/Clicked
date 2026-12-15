@@ -229,6 +229,31 @@ function ProfileOptions:CreateOptionsTable()
 		end
 	}
 
+	plugin.optimizeDesc = {
+		name = "\n" .. Addon.L["Optimize the database, cleaning up unused data and reducing file size."],
+		type = "description",
+		order = 90,
+	}
+
+	local optimized = false
+	plugin.optimizeDatabase = {
+		name = Addon.L["Optimize Database"],
+		type = "execute",
+		order = 91,
+		disabled = function()
+			return optimized
+		end,
+		func = function()
+			C_Timer.After(1.5, function()
+				optimized = false
+				AceConfigRegistry:NotifyChange("Clicked/Profile")
+			end)
+
+			optimized = true
+			Clicked:OptimizeDatabase()
+		end
+	}
+
 	return options
 end
 

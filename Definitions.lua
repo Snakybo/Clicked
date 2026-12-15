@@ -110,7 +110,9 @@
 --- @field public name string
 --- @field public negate boolean
 
---- @class LoadConditionSet
+--- @class ConditionSet : table<string, LoadCondition>
+
+--- @class LoadConditionSet : ConditionSet
 --- @field public never? LoadCondition<boolean>
 --- @field public class? LoadCondition<string>
 --- @field public race? LoadCondition<string>
@@ -130,7 +132,7 @@
 --- @field public runeEquipped? LoadCondition<string>
 --- @field public equipped? LoadCondition<string>
 
---- @class MacroConditionSet
+--- @class MacroConditionSet : ConditionSet
 --- @field public form? LoadCondition<integer>
 --- @field public combat? LoadCondition<boolean>
 --- @field public pet? LoadCondition<boolean>

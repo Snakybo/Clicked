@@ -335,3 +335,5 @@ L["Cannot upgrade profile. Clicked supports profile upgrades for all versions re
 L["Reset Global"] = true
 L["Reset the global profile to the default"] = true
 L["Are you sure you want to reset the global profile? This will reset all addon settings, as well as remove all global bindings across your account."] = true
+L["Optimize the database, cleaning up unused data and reducing file size."] = true
+L["Optimize Database"] = true

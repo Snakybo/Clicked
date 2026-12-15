@@ -142,6 +142,42 @@ function Clicked:ReloadDatabase()
 	Addon:ReloadBindings()
 end
 
+--- Attempt to optimize the database
+function Clicked:OptimizeDatabase()
+	self:LogDebug("Optimizing database")
+
+	local context = {}
+
+	--- @param binding Binding
+	local function RemoveUnusedConditions(binding)
+		--- @param conditions ConditionSet
+		local function CheckConditions(conditions)
+			for k, v in pairs(conditions) do
+				if not Addon.Condition.Utils.HasEnabledFlag(v) then
+					conditions[k] = nil
+					context.conditions = (context.conditions or 0) - 1
+				end
+			end
+		end
+
+		CheckConditions(binding.load)
+		CheckConditions(binding.conditionals)
+	end
+
+	--- @param profile DBSchema.Global|DBSchema.Profile
+	local function OptimizeProfile(profile)
+		for _, binding in ipairs(profile.bindings) do
+			RemoveUnusedConditions(binding)
+		end
+	end
+
+	OptimizeProfile(Addon.db.profile)
+
+	self:WithLogContext(context, function(logger)
+		logger:LogDebug("Optimized database")
+	end)
+end
+
 --- Create a new binding group. Groups are purely cosmetic and have no additional impact on binding functionality.
 ---
 --- @return Group
