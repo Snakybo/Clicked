@@ -15,6 +15,10 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 * Add the ability to add multiple values for the channeling, bonus bar, and action bar page macro conditions, separated by a slash (`/`)
 * Add the ability to negate/invert any load condition
 
+### Fixed
+
+* Fix IME composition [#325] (by [yegodfrey])
+
 ### Changed
 
 * Make all load and macro conditions multi-select, removing the tri-state toggles
@@ -2086,6 +2090,7 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 [0.4.0]: https://github.com/Snakybo/Clicked/releases/tag/0.4.0
 [0.3.0]: https://github.com/Snakybo/Clicked/releases/tag/0.3.0
 
+[#325]: https://github.com/Snakybo/Clicked/pull/325
 [#324]: https://github.com/Snakybo/Clicked/pull/324
 [#322]: https://github.com/Snakybo/Clicked/issues/322
 [#321]: https://github.com/Snakybo/Clicked/issues/321
@@ -2240,3 +2245,4 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 [2huBrulee]: https://github.com/2huBrulee
 [jokeycn]: https://github.com/jokeycn
 [Osso]: https://github.com/Osso
+[yegodfrey]: https://github.com/yegodfrey
