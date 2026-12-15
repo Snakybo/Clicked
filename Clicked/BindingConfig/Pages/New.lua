@@ -230,8 +230,12 @@ local function ImportSpellbook(importClassAbilitiesPerSpec)
 				table.insert(result, binding)
 
 				binding.actionType = Clicked.ActionType.SPELL
-				binding.parent = FindGroupId(spell.tabName, spell.tabIcon)
 				binding.action.spellValue = spell.spellId
+
+				local parent = FindGroupId(spell.tabName, spell.tabIcon)
+				if parent ~= nil then
+					Addon:ChangeDataObjectParent(binding, parent)
+				end
 
 				EnableLoadCondition(binding, "class", select(2, UnitClass("player")))
 				EnableLoadCondition(binding, "specialization", Addon:GetSpecIndexFromId(spell.specId))
@@ -264,6 +268,10 @@ local function ImportSpellbook(importClassAbilitiesPerSpec)
 					binding.parent = spec.groupId
 					binding.action.spellValue = spell.spellId
 
+					if spec.groupId ~= nil then
+						Addon:ChangeDataObjectParent(binding, spec.groupId)
+					end
+
 					EnableLoadCondition(binding, "class", select(2, UnitClass("player")))
 					EnableLoadCondition(binding, "specialization", spec.specId)
 
@@ -294,7 +302,11 @@ local function ImportActionbar()
 
 			if spell.type == "SPELL" then
 				--- @cast spell SpellLibrarySpellResult
-				binding.parent = FindGroupId(spell.tabName, spell.tabIcon)
+
+				local parent = FindGroupId(spell.tabName, spell.tabIcon)
+				if parent ~= nil then
+					Addon:ChangeDataObjectParent(binding, parent)
+				end
 
 				EnableLoadCondition(binding, "class", select(2, UnitClass("player")))
 

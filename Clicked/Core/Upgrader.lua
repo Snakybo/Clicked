@@ -3,7 +3,7 @@
 --- @class Addon
 local Addon = select(2, ...)
 
-Addon.DATA_VERSION = 22
+Addon.DATA_VERSION = 23
 
 local upgradeData = {}
 
@@ -509,7 +509,7 @@ local function Upgrade(db, global, from, type, cache)
 		end
 	end
 
-	if from < 21 then -- 2029-11-27
+	if from < 21 then -- 2026-11-27
 		local function UpgradeTargetState(target)
 			local FLAG_FRIENDLY = 1
 			local FLAG_HOSTILE = 2
@@ -544,7 +544,7 @@ local function Upgrade(db, global, from, type, cache)
 		end
 	end
 
-	if from < 21 then -- 2029-11-27
+	if from < 22 then -- 2026-11-27
 		local function UpgradeTargetState(target)
 			target.flags = target.state
 			target.state = nil
@@ -555,6 +555,24 @@ local function Upgrade(db, global, from, type, cache)
 
 			for _, target in ipairs(binding.targets.regular) do
 				UpgradeTargetState(target)
+			end
+		end
+	end
+
+	if from < 23 then -- 2026-12-15
+		for _, binding in ipairs(db.bindings) do
+			local function Predicate(e)
+				return e.uid == binding.parent
+			end
+
+			if binding.parent ~= nil then
+				local _, group = Addon.TblUtil.FindByPredicate(db.groups, Predicate)
+
+				if group ~= nil then
+					binding.scope = group.scope
+				else
+					binding.parent = nil
+				end
 			end
 		end
 	end

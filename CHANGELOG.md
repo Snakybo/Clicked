@@ -19,6 +19,7 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 ### Fixed
 
 * Fix IME composition [#325] (by [yegodfrey])
+* Fix spell imports with global groups
 
 ### Changed
 
