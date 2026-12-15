@@ -562,21 +562,20 @@ local config = {
 				local items = {
 					[Addon.InstanceTypes.NONE] = Addon.L["No Instance"],
 					[Addon.InstanceTypes.PARTY] = Addon.L["Dungeon"],
-					[Addon.InstanceTypes.RAID] = Addon.L["Raid"]
+					[Addon.InstanceTypes.RAID] = Addon.L["Raid"],
+					[Addon.InstanceTypes.PVP] = Addon.L["Battleground"]
 				}
 
 				--- @type integer[]
 				local order = {
 					Addon.InstanceTypes.NONE,
 					Addon.InstanceTypes.PARTY,
-					Addon.InstanceTypes.RAID
+					Addon.InstanceTypes.RAID,
+					Addon.InstanceTypes.PVP
 				}
 
 				if Addon.EXPANSION_LEVEL >= Addon.Expansion.TBC then
-					items[Addon.InstanceTypes.PVP] = Addon.L["Battleground"]
 					items[Addon.InstanceTypes.ARENA] = Addon.L["Arena"]
-
-					table.insert(order, Addon.InstanceTypes.PVP)
 					table.insert(order, Addon.InstanceTypes.ARENA)
 				end
 
