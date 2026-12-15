@@ -35,7 +35,7 @@ end
 --- @field public SetValue fun(self: self, key: K)
 --- @field public SetList fun(self: self, list: table<K, V>, order: K[])
 --- @field public AddItem fun(self: self, key: K, value: V)
---- @field public SetItemValue fun(self: self, key: K, value: V)
+--- @field public SetItemValue fun(self: self, key: K, value: boolean)
 --- @field public SetItemDisabled fun(self: self, key: K, flag: boolean)
 --- @field private DropDownOnAcquire fun(self: AceGUIDropdown)
 local ClickedDropdown = {}

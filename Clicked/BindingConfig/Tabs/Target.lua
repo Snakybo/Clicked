@@ -31,6 +31,9 @@ Addon.TargetFlags = {
 	Dead = 8,
 }
 
+Addon.TargetReactionMask = bit.bor(Addon.TargetFlags.Friendly, Addon.TargetFlags.Hostile)
+Addon.TargetStatusMask = bit.bor(Addon.TargetFlags.Alive, Addon.TargetFlags.Dead)
+
 Addon.BindingConfig = Addon.BindingConfig or {}
 
 --- @class BindingConfigTargetTab : BindingConfigTab
@@ -360,6 +363,15 @@ function BindingTargetTab:DrawTargetUnit(container, index, canDelete)
 
 				if target ~= nil then
 					target.unit = value
+
+					if not Addon:CanUnitBeHostile(target.unit) then
+						target.flags = bit.band(target.flags, bit.bnot(Addon.TargetReactionMask))
+					end
+
+					if not Addon:CanUnitBeDead(target.unit) then
+						target.flags = bit.band(target.flags, bit.bnot(Addon.TargetStatusMask))
+					end
+
 					Addon:ReloadBinding(binding)
 				end
 			end
@@ -504,6 +516,24 @@ function BindingTargetTab:DrawTargetStates(container, index)
 
 				for _, flag in ipairs(values) do
 					mask = bit.bor(mask, flag)
+				end
+
+				if enabled then
+					if value == Addon.TargetFlags.Friendly then
+						mask = bit.band(mask, bit.bnot(Addon.TargetFlags.Hostile))
+						widget:SetItemValue(Addon.TargetFlags.Hostile, false)
+					elseif value == Addon.TargetFlags.Hostile then
+						mask = bit.band(mask, bit.bnot(Addon.TargetFlags.Friendly))
+						widget:SetItemValue(Addon.TargetFlags.Friendly, false)
+					end
+
+					if value == Addon.TargetFlags.Alive then
+						mask = bit.band(mask, bit.bnot(Addon.TargetFlags.Dead))
+						widget:SetItemValue(Addon.TargetFlags.Dead, false)
+					elseif value == Addon.TargetFlags.Dead then
+						mask = bit.band(mask, bit.bnot(Addon.TargetFlags.Alive))
+						widget:SetItemValue(Addon.TargetFlags.Alive, false)
+					end
 				end
 
 				target.flags = mask
