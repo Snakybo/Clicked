@@ -8,6 +8,12 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 * The MINOR component is used whenever a version has backwards-compatible profile changes. This also indicates that the user can not switch back to a previous MINOR version without using a backup.
 * The PATCH component is used for versions that do not contain profile format changes. Users can freely switch between PATCH versions without risk of data loss.
 
+## [Unreleased]
+
+### Added
+
+* Add Battleground instance type to Classic Era and Forever [#326] (by [yegodfrey])
+
 ## [v1.19.3] - 2026-12-15
 
 ### Added
@@ -2095,6 +2101,7 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 [0.4.0]: https://github.com/Snakybo/Clicked/releases/tag/0.4.0
 [0.3.0]: https://github.com/Snakybo/Clicked/releases/tag/0.3.0
 
+[#326]: https://github.com/Snakybo/Clicked/pull/326
 [#325]: https://github.com/Snakybo/Clicked/pull/325
 [#324]: https://github.com/Snakybo/Clicked/pull/324
 [#322]: https://github.com/Snakybo/Clicked/issues/322
