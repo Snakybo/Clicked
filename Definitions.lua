@@ -156,6 +156,13 @@
 --- @field public unit? string
 --- @field public flags? TargetFlags
 
+--- @class CommandSegment
+--- @field command string
+--- @field index integer?
+--- @field conditions string[]?
+--- @field seen integer?
+--- @correlated index, conditions, seen
+
 --- @class Command
 --- @field public keybind string
 --- @field public hovercast boolean

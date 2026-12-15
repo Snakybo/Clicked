@@ -1091,7 +1091,7 @@ end
 --- `/cast [@mouseover,help] Holy Light; [@target,harm] Crusader Strike; [@target] Holy Light`
 ---
 --- @param bindings Binding[]
---- @param interactionType number
+--- @param interactionType InteractionType
 --- @param ignoreActionBar? boolean
 --- @return string macro
 --- @return string segments
@@ -1100,8 +1100,7 @@ function Addon:GetMacroForBindings(bindings, interactionType, ignoreActionBar)
 	assert(type(interactionType) == "number", "bad argument #1, expected number but got " .. type(interactionType))
 
 	--- @type string[]
-	local lines = {
-	}
+	local lines = {}
 
 	--- @type string[]
 	local macroConditions = {}
@@ -1114,7 +1113,7 @@ function Addon:GetMacroForBindings(bindings, interactionType, ignoreActionBar)
 		--- @type CommandSegment
 		local interrupt = { command = "/stopcasting" }
 		--- @type CommandSegment
-		local startAutoAttack = { command = "/startattack [harm]" }
+		local startAutoAttack = { command = "/startattack", conditions = { "harm" } }
 		--- @type CommandSegment
 		local startPetAttack = { command = "/petattack"}
 		--- @type CommandSegment
@@ -1132,7 +1131,7 @@ function Addon:GetMacroForBindings(bindings, interactionType, ignoreActionBar)
 			if command.index == nil then
 				table.insert(lines, command.command)
 				command.index = #lines
-				command.conditions = {}
+				command.conditions = command.conditions or {}
 				command.seen = 1
 			else
 				command.seen = command.seen + 1

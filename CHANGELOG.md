@@ -20,6 +20,7 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 
 * Fix IME composition [#325] (by [yegodfrey])
 * Fix spell imports with global groups
+* Fix `/startattack` always adding `[harm]` separately, it now appends to other macro conditionals
 
 ### Changed
 
