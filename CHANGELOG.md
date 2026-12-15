@@ -12,6 +12,7 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 
 ### Added
 
+* Add support for Midnight 12.1.7
 * Add the ability to add multiple values for the channeling, bonus bar, and action bar page macro conditions, separated by a slash (`/`)
 * Add the ability to negate/invert any load condition
 
