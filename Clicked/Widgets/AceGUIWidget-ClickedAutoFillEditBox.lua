@@ -716,7 +716,7 @@ function Methods.EditBox_OnTextChanged(frame, userInput)
 
 	self.EditBoxOnTextChanged(frame, userInput)
 
-	if userInput then
+	if userInput and not frame:IsInIMECompositionMode() then
 		self:ShowPrediction()
 	end
 

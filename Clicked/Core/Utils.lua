@@ -1197,18 +1197,6 @@ function Addon:TableSelect(tbl, selector)
 	return result
 end
 
---- Get the character at the specified index in the string.
----
---- @param str string
---- @param index integer
---- @return string
-function Addon:CharAt(str, index)
-	assert(type(str) == "string", "bad argument #1, expected string but got " .. type(str))
-	assert(type(index) == "number", "bad argument #2, expected number but got " .. type(index))
-
-	return string.sub(str, index, index)
-end
-
 --- Set the `keybinds` and `identifiers` variables within the restricted environment of the frame.
 ---
 --- @param frame Frame&SecureHandlerBaseTemplate
