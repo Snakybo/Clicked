@@ -236,7 +236,6 @@ L["Key combination also bound in combination with unassigned modifiers"] = "按�
 L["Search filters"] = "搜索筛选器"
 L["You can search for a title or keybind"] = "您可以搜索标题或按键绑定"
 L["Nothing"] = "无"
-L["Everything"] = "全部"
 L["Invert"] = "反向"
 L["Paste import string here"] = "在此粘贴导入字符串"
 L["Exporting binding '%s'"] = "正在导出绑定 '%s'"

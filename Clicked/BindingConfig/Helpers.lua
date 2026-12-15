@@ -254,13 +254,13 @@ function Addon.BindingConfig.Helpers:HandleWidget(widget, targets, valueSelector
 			widget:SetLabel(label)
 
 			if hasMixedValues then
-				widget:SetValue("")
+				widget:SetText(self.MIXED_VALUE_TEXT)
 				widget:SetLabelColor(self.MIXED_VALUE_TEXT_COLOR)
 			else
-				local value = GetRawValue() --[[@as string[]|integer[]|boolean[] ]]
+				local value = GetRawValue()
 
 				-- assume it's an array if `[1]` is not nil
-				if widget:GetMultiselect() and value[1] ~= nil then
+				if widget:GetMultiselect() and type(value) == "table" then
 					for _, item in widget:IterateItems() do
 						local id = item.userdata.value --[[@as string|integer|boolean]]
 						widget:SetItemValue(id, Addon.TblUtil.Contains(value, id))
@@ -269,6 +269,8 @@ function Addon.BindingConfig.Helpers:HandleWidget(widget, targets, valueSelector
 					widget:SetValue(value)
 					widget:SetLabelColor(NORMAL_FONT_COLOR)
 				end
+
+				widget:SetText(valueSelector(targets[1]) --[[@as string]])
 			end
 		elseif widget.type == "ClickedToggleHeading" then
 			--- @cast widget ClickedToggleHeading

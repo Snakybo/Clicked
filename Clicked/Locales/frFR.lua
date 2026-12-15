@@ -238,7 +238,6 @@ L["Key combination also bound in combination with unassigned modifiers"] = "Comb
 L["Search filters"] = "Filtres de recherche"
 L["You can search for a title or keybind"] = "Vous pouvez rechercher un titre ou un raccourci"
 L["Nothing"] = "Rien"
-L["Everything"] = "Tout"
 L["Invert"] = "Inverser"
 L["Paste import string here"] = "Collez la chaîne d'importation ici"
 L["Exporting binding '%s'"] = "Exportation du raccourci '%s'"

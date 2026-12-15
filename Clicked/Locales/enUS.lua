@@ -242,7 +242,6 @@ L["Key combination also bound in combination with unassigned modifiers"] = true
 L["Search filters"] = true
 L["You can search for a title or keybind"] = true
 L["Nothing"] = true
-L["Everything"] = true
 L["Invert"] = true
 L["Paste import string here"] = true
 L["Exporting binding '%s'"] = true

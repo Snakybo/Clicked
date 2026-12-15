@@ -144,12 +144,8 @@ function Drawer:Draw()
 
 			local values = GetValues(GetLoad(binding))
 
-			if isMultiselect then
-				if #values == 0 then
-					return Addon.L["Nothing"]
-				elseif #values == #order then
-					return Addon.L["Everything"]
-				end
+			if isMultiselect and #values == 0 then
+				return Addon.L["Nothing"]
 			end
 
 			--- @type string[]
@@ -224,7 +220,7 @@ function Drawer:Draw()
 			end
 
 			if not isMultiselect then
-				self.requestRedraw(true)
+				self.requestRedraw()
 			end
 		end
 
@@ -236,7 +232,7 @@ function Drawer:Draw()
 					end
 				end
 
-				self.requestRedraw(true)
+				self.requestRedraw()
 				changed = false
 			end
 		end

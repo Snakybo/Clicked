@@ -450,8 +450,6 @@ function BindingTargetTab:DrawTargetStates(container, index)
 
 		if #values == 0 then
 			return Addon.L["Nothing"]
-		elseif #values == #order then
-			return Addon.L["Everything"]
 		end
 
 		--- @type string[]
