@@ -277,7 +277,7 @@ function ClickedTreeGroup:RefreshTree(scrollToSelection, fromOnUpdate)
 			return line
 		end
 
-		while line ~= nil and tContains(status.dragging, line.uid) do
+		while line ~= nil and Addon.TblUtil.Contains(status.dragging, line.uid) do
 			nextLine = nextLine + 1
 			line = lines[nextLine]
 		end
@@ -395,7 +395,7 @@ function ClickedTreeGroup:Select(uid, force)
 	--- @type integer[]
 	local selected = type(uid) == "table" and uid or { uid }
 
-	if force or not Addon:TableEquivalent(status.selected, selected) then
+	if force or not Addon.TblUtil.Equivalent(status.selected, selected) then
 		status.selected = selected
 
 		self:RefreshTree(true)
@@ -412,7 +412,7 @@ function ClickedTreeGroup:AddSelection(uid)
 	local changed = false
 
 	for _, selectedUid in ipairs(selected) do
-		if not tContains(status.selected, selectedUid) then
+		if not Addon.TblUtil.Contains(status.selected, selectedUid) then
 			table.insert(status.selected, selectedUid)
 			changed = true
 		end
@@ -433,7 +433,7 @@ function ClickedTreeGroup:RemoveSelection(uid)
 	local changed = false
 
 	for i = #status.selected, 1, -1 do
-		if tContains(removed, status.selected[i]) then
+		if Addon.TblUtil.Contains(removed, status.selected[i]) then
 			table.remove(status.selected, i)
 			changed = true
 		end
@@ -460,7 +460,7 @@ function ClickedTreeGroup:UpdateLines()
 	--- @param child ClickedTreeGroup.Item
 	--- @return boolean
 	local function IsChildSelected(child)
-		return Addon:TableContains(status.selected, child.uid)
+		return Addon.TblUtil.Contains(status.selected, child.uid)
 	end
 
 	--- @param children ClickedTreeGroup.RuntimeItem[]
@@ -471,7 +471,7 @@ function ClickedTreeGroup:UpdateLines()
 			elseif item.children ~= nil and (item.level == 1 or not item.isFiltered or item.isAnyChildVisible) then
 				table.insert(self.lines, item)
 
-				if status.scrollToSelection and FindInTableIf(item.children, IsChildSelected) then
+				if status.scrollToSelection and Addon.TblUtil.ContainsByPredicate(item.children, IsChildSelected) then
 					item.isFolded = false
 				end
 
@@ -503,7 +503,7 @@ function ClickedTreeGroup:UpdateButton(button, line)
 
 	button.uid = line.uid
 
-	if tContains(status.selected, line.uid) then
+	if Addon.TblUtil.Contains(status.selected, line.uid) then
 		button:LockHighlight()
 		button.selected = true
 	else
@@ -773,7 +773,7 @@ function ClickedTreeGroup.Button_OnClick(button, key)
 	if key == "RightButton" then
 		local ids = status.selected
 
-		if not tContains(ids, button.uid) then
+		if not Addon.TblUtil.Contains(ids, button.uid) then
 			ids = { button.uid }
 		end
 
@@ -864,7 +864,7 @@ function ClickedTreeGroup.Button_OnDragStart(button)
 	local self = button.obj
 	local status = self.status or self.localstatus
 
-	if tContains(status.selected, button.uid) then
+	if Addon.TblUtil.Contains(status.selected, button.uid) then
 		status.dragging = { unpack(status.selected) }
 
 		-- Remove all children of selected items from the dragging list, as they will be moved with the parent
@@ -876,7 +876,7 @@ function ClickedTreeGroup.Button_OnDragStart(button)
 				item.isFolded = true
 			end
 
-			if item ~= nil and item.parent ~= nil and tContains(status.dragging, item.parent.uid) then
+			if item ~= nil and item.parent ~= nil and Addon.TblUtil.Contains(status.dragging, item.parent.uid) then
 				table.remove(status.dragging, i)
 			end
 		end
@@ -920,7 +920,7 @@ function ClickedTreeGroup.Button_OnDragStop(button)
 	local updateItem = nil
 
 	for _, btn in ipairs(self.buttons) do
-		if btn:IsEnabled() and btn:IsShown() and btn:IsMouseOver(0, 0) and not tContains(status.dragging, btn.uid) then
+		if btn:IsEnabled() and btn:IsShown() and btn:IsMouseOver(0, 0) and not Addon.TblUtil.Contains(status.dragging, btn.uid) then
 			local scope = Addon:GetScopeFromUid(btn.uid)
 			if scope ~= nil then
 				newScope = scope
@@ -967,7 +967,7 @@ function ClickedTreeGroup.Button_OnDragStop(button)
 				local parent = groupItem or scopeItem
 
 				if item ~= nil and item ~= parent and item.parent ~= nil then
-					Addon:TableRemoveItem(item.parent.children, item)
+					Addon.TblUtil.Remove(item.parent.children, item)
 					table.insert(parent.children, item)
 
 					updateItem = updateItem or parent
@@ -976,7 +976,7 @@ function ClickedTreeGroup.Button_OnDragStop(button)
 				--- @cast obj Group
 
 				if item ~= nil and item ~= scopeItem and item.parent ~= nil then
-					Addon:TableRemoveItem(item.parent.children, item)
+					Addon.TblUtil.Remove(item.parent.children, item)
 					table.insert(scopeItem.children, item)
 
 					updateItem = scopeItem

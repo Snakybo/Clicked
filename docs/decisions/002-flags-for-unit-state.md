@@ -18,7 +18,7 @@ Targets almost all contain two additional fields:
 With the recent refactor of load condition values into flags ([[decisions/001-generic-load-conditions|ADR-001: Generic Load Conditions]]), the same could easily be done here. Simplify storage and parsing logic using enum flags.
 
 ## Decision
-Combine the `hostility` and `vitals` field into a single `state` field that contains enum flags for the four available combinations.
+Combine the `hostility` and `vitals` field into a single `flags` field that contains enum flags for the four available combinations.
 
 ## Alternatives Considered
 ### Keep it as-is

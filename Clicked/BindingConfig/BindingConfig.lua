@@ -378,7 +378,7 @@ function BindingConfig:OnBindingReload(changed)
 		return
 	end
 
-	tAppendAll(self.reloadedBindings, changed)
+	Addon.TblUtil.Combine(self.reloadedBindings, changed)
 	self:RedrawTree()
 end
 
@@ -397,18 +397,17 @@ function BindingConfig:RedrawTree()
 			self.treeWidget:Select(self.pendingSelection)
 			self.pendingSelection = nil
 		else
-			--- @type integer[]
-			local selected = CopyTable(self.treeStatus.selected)
-			local selecctionChanged = false
+			local selected = Addon.TblUtil.DeepCopy(self.treeStatus.selected)
+			local selectionChanged = false
 
 			for i = #selected, 1, -1 do
 				if self.treeItems[selected[i]] == nil then
 					table.remove(selected, i)
-					selecctionChanged = true
+					selectionChanged = true
 				end
 			end
 
-			if selecctionChanged then
+			if selectionChanged then
 				self.treeWidget:Select(selected)
 			else
 				self.treeWidget:RefreshTree()
@@ -435,18 +434,16 @@ end
 --- @private
 function BindingConfig:HandleOnBindingReload()
 	if #self.reloadedBindings > 0 then
-		--- @type integer[]
-		local changed = CopyTable(self.reloadedBindings)
+		local changed = Addon.TblUtil.DeepCopy(self.reloadedBindings)
 		table.wipe(self.reloadedBindings)
 
 		--- @param uid integer
 		--- @return boolean
 		local function IsChanged(uid)
-			return tContains(changed, uid)
+			return Addon.TblUtil.Contains(changed, uid)
 		end
 
-		local isRelevantReload = FindInTableIf(self.treeStatus.selected, IsChanged) ~= nil
-
+		local isRelevantReload = Addon.TblUtil.ContainsByPredicate(self.treeStatus.selected, IsChanged)
 		local currentPage = self.currentPage
 
 		if currentPage ~= nil then
@@ -969,7 +966,7 @@ function BindingConfig:CreateTreeFrame()
 
 					if source ~= nil then
 						for _, binding in ipairs(objects) do
-							local clone = CopyTable(source)
+							local clone = Addon.TblUtil.DeepCopy(source)
 							Addon:ReplaceBindingContents(binding, clone)
 							Addon:ReloadBinding(binding, true)
 						end
@@ -1002,9 +999,7 @@ function BindingConfig:CreateTreeFrame()
 							return obj.actionType == type
 						end
 
-						local isAvailable = FindInTableIf(objects, HasActionType) == nil
-
-						if not isAvailable then
+						if Addon.TblUtil.ContainsByPredicate(objects, HasActionType) then
 							return
 						end
 
@@ -1091,9 +1086,7 @@ function BindingConfig:CreateTreeFrame()
 						return obj.scope ~= objects[1].scope
 					end
 
-					local hasMixedValues = FindInTableIf(objects, HasDifferentScope) ~= nil
-
-					if not hasMixedValues then
+					if not Addon.TblUtil.ContainsByPredicate(objects, HasDifferentScope) then
 						submenu:CreateRadio(label, function()
 							return objects[1].scope == scope
 						end, function()

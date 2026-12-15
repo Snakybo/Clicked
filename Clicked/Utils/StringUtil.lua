@@ -17,9 +17,13 @@
 --- @class Addon
 local Addon = select(2, ...)
 
---- @type table<string,string[]>
+--- @class StringUtils
+local StrUtil = {}
+
+--- @type table<string, string[]>
 local characterCache = {}
---- @type table<string,table<string,number>>
+
+--- @type table<string, table<string, number>>
 local averageCache = {}
 
 --- Split a UTF-8 string into an array of UTF-8 characters.
@@ -72,11 +76,6 @@ local function GetAverage(input)
 
 	return sum / #input
 end
-
--- Private addon API
-
---- @class StringUtils
-local StringUtils = {}
 
 -- Longest common subsequence
 do
@@ -133,7 +132,7 @@ do
 	--- @param sourceLength integer?
 	--- @param targetLength integer?
 	--- @return string
-	function StringUtils:LongestCommonSubsequence(source, target, sourceLength, targetLength)
+	function StrUtil.LongestCommonSubsequence(source, target, sourceLength, targetLength)
 		local sourceChars = GetCharacters(source)
 		local targetChars = GetCharacters(target)
 
@@ -203,7 +202,7 @@ do
 	--- @param sourceLength integer?
 	--- @param targetLength integer?
 	--- @return integer
-	function StringUtils:LevenshteinDistance(source, target, sourceLength, targetLength)
+	function StrUtil.LevenshteinDistance(source, target, sourceLength, targetLength)
 		local sourceChars = GetCharacters(source)
 		local targetChars = GetCharacters(target)
 
@@ -249,12 +248,12 @@ do
 	--- @param sourceLength integer?
 	--- @param targetLength integer?
 	--- @return integer
-	function StringUtils:LevenshteinDistanceUpperBounds(source, target, sourceLength, targetLength)
+	function StrUtil.LevenshteinDistanceUpperBounds(source, target, sourceLength, targetLength)
 		sourceLength = sourceLength or strlenutf8(source)
 		targetLength = targetLength or strlenutf8(target)
 
 		if sourceLength == targetLength then
-			return self:HammingDistance(source, target, sourceLength, targetLength)
+			return StrUtil.HammingDistance(source, target, sourceLength, targetLength)
 		end
 
 		return sourceLength > targetLength and sourceLength or targetLength
@@ -273,7 +272,7 @@ do
 	---@param sourceLength integer?
 	---@param targetLength integer?
 	---@return integer
-	function StringUtils:HammingDistance(source, target, sourceLength, targetLength)
+	function StrUtil.HammingDistance(source, target, sourceLength, targetLength)
 		local sourceChars = GetCharacters(source)
 		local targetChars = GetCharacters(target)
 
@@ -302,7 +301,7 @@ end
 --- @param target string
 --- @param caseSensitive boolean?
 --- @return number
-function StringUtils:GetAverageDistance(source, target, caseSensitive)
+function StrUtil.GetAverageDistance(source, target, caseSensitive)
 	if not caseSensitive then
 		source = string.lower(source)
 		target = string.lower(target)
@@ -326,15 +325,15 @@ function StringUtils:GetAverageDistance(source, target, caseSensitive)
 	end
 
 	do
-		local distance = self:LevenshteinDistance(source, target, sourceLength, targetLength)
-		local length = self:LevenshteinDistanceUpperBounds(source, target, sourceLength, targetLength)
+		local distance = StrUtil.LevenshteinDistance(source, target, sourceLength, targetLength)
+		local length = StrUtil.LevenshteinDistanceUpperBounds(source, target, sourceLength, targetLength)
 		local weight = (distance == 0 and length == 0) and 0 or distance / length
 
 		table.insert(results, weight)
 	end
 
 	do
-		local subsequence = self:LongestCommonSubsequence(source, target, sourceLength, targetLength)
+		local subsequence = StrUtil.LongestCommonSubsequence(source, target, sourceLength, targetLength)
 		local length = math.min(sourceLength, targetLength)
 		local weight = length == 0 and (sourceLength == targetLength and 0 or 1) or (1 - (strlenutf8(subsequence) / length))
 
@@ -354,11 +353,11 @@ end
 --- @param caseSensitive boolean?
 --- @param tolerance number?
 --- @return boolean
-function StringUtils:ApproximatelyEquals(source, target, caseSensitive, tolerance)
+function StrUtil.ApproximatelyEquals(source, target, caseSensitive, tolerance)
 	tolerance = tolerance or 0.5
 
-	local result = self:GetAverageDistance(source, target, caseSensitive)
+	local result = StrUtil.GetAverageDistance(source, target, caseSensitive)
 	return result < tolerance
 end
 
-Addon.StringUtils = StringUtils
+Addon.StrUtil = StrUtil

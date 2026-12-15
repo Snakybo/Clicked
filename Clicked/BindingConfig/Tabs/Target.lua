@@ -107,9 +107,7 @@ function BindingTargetTab:Redraw()
 			return binding.targets.hovercastEnabled
 		end
 
-		local isAnyEnabled = FindInTableIf(self.bindings, IsHovercastEnabled)
-
-		if isAnyEnabled then
+		if Addon.TblUtil.ContainsByPredicate(self.bindings, IsHovercastEnabled) then
 			do
 				local widget = self:DrawTargetStates(self.container, -1)
 
@@ -122,7 +120,7 @@ function BindingTargetTab:Redraw()
 
 	-- regular
 	do
-		if FindInTableIf(self.bindings, CanToggleRegularTargetMode) ~= nil then
+		if Addon.TblUtil.ContainsByPredicate(self.bindings, CanToggleRegularTargetMode) then
 			--- @param binding Binding
 			--- @return string
 			local function ValueSelector(binding)
@@ -165,9 +163,7 @@ function BindingTargetTab:Redraw()
 				return binding.targets.regularEnabled
 			end
 
-			local isAnyEnabled = FindInTableIf(self.bindings, IsRegularEnabled)
-
-			if isAnyEnabled then
+			if Addon.TblUtil.ContainsByPredicate(self.bindings, IsRegularEnabled) then
 				local maxTargets = 0
 
 				for _, binding in ipairs(self.bindings) do
@@ -233,9 +229,7 @@ function BindingTargetTab:Redraw()
 		return not Addon:IsRestrictedKeybind(binding.keybind)
 	end
 
-	local hasUnrestrictedKeybind = FindInTableIf(self.bindings, IsUnrestrictedKeybind)
-
-	if not hasUnrestrictedKeybind then
+	if not Addon.TblUtil.ContainsByPredicate	(self.bindings, IsUnrestrictedKeybind) then
 		local widget = AceGUI:Create("Label")
 		widget:SetText(RED_FONT_COLOR:WrapTextInColorCode(Addon.L["The left and right mouse button can only activate when hovering over unit frames."]) .. "\n")
 		widget:SetFullWidth(true)
@@ -410,14 +404,14 @@ function BindingTargetTab:DrawTargetStates(container, index)
 	--- @type integer[]
 	local order = {}
 
-	if index == -1 or FindInTableIf(self.bindings, CanBeHostile) then
+	if index == -1 or Addon.TblUtil.ContainsByPredicate(self.bindings, CanBeHostile) then
 		items[Addon.TargetFlags.Friendly] = Addon.L["Friendly"]
 		items[Addon.TargetFlags.Hostile] = Addon.L["Hostile"]
 		table.insert(order, Addon.TargetFlags.Friendly)
 		table.insert(order, Addon.TargetFlags.Hostile)
 	end
 
-	if index == -1 or FindInTableIf(self.bindings, CanBeDead) then
+	if index == -1 or Addon.TblUtil.ContainsByPredicate(self.bindings, CanBeDead) then
 		items[Addon.TargetFlags.Alive] = Addon.L["Alive"]
 		items[Addon.TargetFlags.Dead] = Addon.L["Dead"]
 		table.insert(order, Addon.TargetFlags.Alive)
@@ -495,7 +489,7 @@ function BindingTargetTab:DrawTargetStates(container, index)
 				end
 
 				if enabled then
-					if not tContains(values, value) then
+					if not Addon.TblUtil.Contains(values, value) then
 						table.insert(values, value)
 					end
 				else

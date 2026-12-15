@@ -62,11 +62,9 @@ function Drawer:Draw()
 		return Utils.HasEnabledFlag(Utils.GetLoadCondition(binding, self.condition))
 	end
 
-	local isAnyEnabled = FindInTableIf(self.bindings, IsEnabled) ~= nil
-
 	self.checkbox = Helpers:DrawConditionToggle(self.container, self.bindings, self.fieldName, self.condition, self.requestRedraw)
 
-	if not isAnyEnabled then
+	if not Addon.TblUtil.ContainsByPredicate(self.bindings, IsEnabled) then
 		return
 	end
 
@@ -95,13 +93,13 @@ function Drawer:Draw()
 		local values = Utils.UnpackLoadOption(load)
 
 		for _, value in ipairs(order) do
-			if tContains(values, value) then
+			if Addon.TblUtil.Contains(values, value) then
 				table.insert(result, value)
 			end
 		end
 
 		for _, value in ipairs(values) do
-			if not tContains(order, value) then
+			if not Addon.TblUtil.Contains(order, value) then
 				Clicked:LogDebug("Selected load option {condition}:{option} is not in list of available values: {options}", self.condition.id, value,
 					order)
 			end
@@ -203,7 +201,7 @@ function Drawer:Draw()
 					if not isMultiselect then
 						values = { value }
 					elseif enabled then
-						if not tContains(values, value) then
+						if not Addon.TblUtil.Contains(values, value) then
 							table.insert(values, value)
 						end
 					else

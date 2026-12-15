@@ -124,7 +124,7 @@ local function BuildLayout(layout, size)
 	for _, key in ipairs(keys) do
 		local widget = AceGUI:Create("ClickedKeyVisualizerButton") --[[@as ClickedKeyVisualizerButton]]
 		widget:SetKey(key)
-		widget:SetVisible(Addon:TableContains(visible, key:GetId()))
+		widget:SetVisible(Addon.TblUtil.Contains(visible, key:GetId()))
 
 		tree:AddChild(widget)
 		buttonCache[key:GetId()] = widget
@@ -225,7 +225,7 @@ local function PopulateKeys()
 		else
 			for _, binding in Clicked:IterateConfiguredBindings() do
 				if showGroup == GROUP_ALL or binding.parent == showGroup then
-					RegisterBinding(binding, Addon:TableContains(Addon:GetActiveBindings(), binding))
+					RegisterBinding(binding, Addon.TblUtil.Contains(Addon:GetActiveBindings(), binding))
 				end
 			end
 		end
@@ -443,7 +443,7 @@ function KeyVisualizer:Open()
 			end
 
 			--- @type (string|integer)[]
-			local order = Addon:TableSelect(groups, SelectId)
+			local order = Addon.TblUtil.Select(groups, SelectId)
 			table.insert(order, 1, GROUP_ALL)
 			table.insert(order, 2, GROUP_EXT)
 

@@ -99,14 +99,14 @@ function BindingStatusTab:OnBindingReload(relevant, changed)
 
 	if binding ~= nil then
 		for _, uid in ipairs(self.references) do
-			if tContains(changed, uid) then
+			if Addon.TblUtil.Contains(changed, uid) then
 				self.controller:RedrawTab()
 				return
 			end
 		end
 
 		for _, other in Clicked:IterateActiveBindings() do
-			if other.keybind == binding.keybind and tContains(changed, other.uid) then
+			if other.keybind == binding.keybind and Addon.TblUtil.Contains(changed, other.uid) then
 				self.controller:RedrawTab()
 				return
 			end

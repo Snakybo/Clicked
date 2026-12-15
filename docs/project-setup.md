@@ -53,18 +53,20 @@ Clicked consists out of two separate addons shipped in this repository. `Clicked
 
 In order to install them in WoW, you need to set up symbolic links into your `Interface/Addons` directory, just like any other addon you install. Below are a commands you can adjust and use in order to do this.
 
-### Windows
-```powershell
+**Windows**
+```cmd
 mklink /d "C:\Path\To\WoW\_retail_\Interface\AddOns\Clicked" "C:\Path\To\Repo\Clicked"
 ```
 
-### Linux
+**Linux**
 ```bash
-ln -s "~/Path/To/Repo/Clicked" "~/Path/To/WoW/_retail_/Interface/AddOns/"
+ln -s '~/Path/To/Repo/Clicked' '~/Path/To/WoW/_retail_/Interface/AddOns/'
 
 # or on Wine
-ln -s "~/Path/To/Repo/Clicked" "~/Path/To/WoW/drive_c/Program Files (x86)/World of Warcraft/_retail_/Interface/AddOns/"
+ln -s '~/Path/To/Repo/Clicked' '~/Path/To/WoW/drive_c/Program Files (x86)/World of Warcraft/_retail_/Interface/AddOns/'
 ```
+
+Repeat the same command for the `ClickedMedia` directory.
 
 ## A code editor
 Using Visual Studio Code is recommended, but only because it’s the only one I use and have experience with. It’s likely perfectly fine to use whatever IDE you prefer.

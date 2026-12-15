@@ -54,7 +54,7 @@ local function FilterBindingsByActionType(bindings, bindingTypes)
 	--- @param item Binding
 	--- @return boolean
 	local function Predicate(item)
-		return tContains(bindingTypes, item.actionType)
+		return Addon.TblUtil.Contains(bindingTypes, item.actionType)
 	end
 
 	for _, binding in ipairs(bindings) do
@@ -349,7 +349,7 @@ function BindingPage:UpdateTabGroup()
 	local tabs = self:GetAvailableTabs()
 
 	local selected = self.tabStatus.selected
-	if selected == nil or not ContainsIf(tabs, Predicate) then
+	if selected == nil or not Addon.TblUtil.ContainsByPredicate(tabs, Predicate) then
 		selected = tabs[1].value --[[@as string]]
 	end
 
@@ -385,7 +385,7 @@ function BindingPage:CreateTabGroup()
 	local tabs = self:GetAvailableTabs()
 
 	local selected = self.tabStatus.selected
-	if selected == nil or not ContainsIf(tabs, Predicate) then
+	if selected == nil or not Addon.TblUtil.ContainsByPredicate(tabs, Predicate) then
 		selected = tabs[1].value --[[@as string]]
 	end
 

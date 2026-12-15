@@ -92,14 +92,14 @@ function BindingActionTab:OnBindingReload(relevant, changed)
 	end
 
 	for _, uid in ipairs(self.references) do
-		if tContains(changed, uid) then
+		if Addon.TblUtil.Contains(changed, uid) then
 			self.controller:RedrawTab()
 			return
 		end
 	end
 
 	for _, other in Clicked:IterateActiveBindings() do
-		if other.keybind == self.bindings[1].keybind and other.actionType ~= Clicked.ActionType.MACRO and tContains(changed, other.uid) then
+		if other.keybind == self.bindings[1].keybind and other.actionType ~= Clicked.ActionType.MACRO and Addon.TblUtil.Contains(changed, other.uid) then
 			self.controller:RedrawTab()
 			return
 		end
@@ -124,7 +124,7 @@ function BindingActionTab:RedrawTargetSpell()
 			return binding.actionType ~= self.bindings[1].actionType
 		end
 
-		local hasMixedTypes = FindInTableIf(self.bindings, HasDifferentActionType) ~= nil
+		local hasMixedTypes = Addon.TblUtil.ContainsByPredicate(self.bindings, HasDifferentActionType)
 
 		--- @param widget ClickedEditBox|ClickedAutoFillEditBox
 		--- @param event string
@@ -374,15 +374,20 @@ function BindingActionTab:RedrawTargetSpell()
 	end
 
 	do
-		local anyHasRank = FindInTableIf(self.bindings, function(binding)
+		--- @param binding Binding
+		--- @return boolean
+		local function HasRank(binding)
 			if binding.actionType ~= Clicked.ActionType.SPELL then
 				return false
 			end
 
 			local name = ValueSelector(binding)
 			local hasRank = string.find(name, "%((.+)%)")
-			return hasRank
-		end)
+
+			return hasRank ~= nil
+		end
+
+		local anyHasRank = Addon.TblUtil.ContainsByPredicate(self.bindings, HasRank)
 
 		if Addon.EXPANSION_LEVEL <= Addon.Expansion.WOTLK and anyHasRank then
 			local function OnClick()
@@ -584,7 +589,7 @@ function BindingActionTab:RedrawKeyOptions()
 		return binding.keybind ~= self.bindings[1].keybind
 	end
 
-	local hasMixedKeys = FindInTableIf(self.bindings, HasDifferentKeybind)
+	local hasMixedKeys = Addon.TblUtil.ContainsByPredicate(self.bindings, HasDifferentKeybind)
 
 	--- @param binding Binding
 	--- @param option string
@@ -652,9 +657,7 @@ function BindingActionTab:RedrawKeyOptions()
 				return binding.action[key]
 			end
 
-			local anyEnabled = FindInTableIf(self.bindings, IsEnabled)
-
-			if anyEnabled then
+			if Addon.TblUtil.ContainsByPredicate(self.bindings, IsEnabled) then
 				return true
 			else
 				--- @param binding Binding
@@ -663,9 +666,7 @@ function BindingActionTab:RedrawKeyOptions()
 					return Clicked:IsBindingLoaded(binding)
 				end
 
-				--- @type integer?, Binding?
-				local _, loaded = FindInTableIf(self.bindings, IsLoaded)
-
+				local _, loaded = Addon.TblUtil.FindByPredicate(self.bindings, IsLoaded)
 				if loaded ~= nil and IsSharedDataSet(loaded, key) then
 					return nil
 				end
@@ -709,7 +710,7 @@ function BindingActionTab:RedrawKeyOptions()
 		return binding.actionType == Clicked.ActionType.SPELL
 	end
 
-	if FindInTableIf(self.bindings, IsSpellBinding) then
+	if Addon.TblUtil.ContainsByPredicate(self.bindings, IsSpellBinding) then
 		CreateCheckbox(Addon.L["Include spell subtext"], Addon.L["Append the spell subtext to the cast command, e.g. Whirling Surge(Skyriding). Enable this if the spell does not cast without it."], "spellIncludeSubtext")
 	end
 

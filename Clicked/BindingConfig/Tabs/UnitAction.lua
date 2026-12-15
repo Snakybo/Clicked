@@ -109,9 +109,7 @@ function BindingUnitActionTab:Redraw()
 			return not Utils.HasEnabledFlag(Utils.GetLoadCondition(binding, combat))
 		end
 
-		local hide = FindInTableIf(self.bindings, IsCombatUnselected)
-
-		if not hide then
+		if not Addon.TblUtil.ContainsByPredicate(self.bindings, IsCombatUnselected) then
 			local widget = AceGUI:Create("Label")
 			widget:SetText("\n" .. Addon.L["Combat state checks for this binding require additional processing when entering and leaving combat and may cause slight performance degradation."] .. "\n")
 			widget:SetFullWidth(true)

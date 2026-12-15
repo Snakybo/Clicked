@@ -34,4 +34,6 @@ tag.define {
 }
 config.set({"tags", "adr", "pageDecoration", "icon"}, "pen-line")
 config.set({"tags", "adr", "icon"}, "pen-line")
+config.set({"tags", "glossary", "pageDecoration", "icon"}, "book-open-text")
+config.set({"tags", "glossary", "icon"}, "book-open-text")
 ```

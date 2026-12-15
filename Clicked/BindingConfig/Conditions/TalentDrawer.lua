@@ -152,9 +152,7 @@ function Drawer:GetReferenceEntries()
 		return self:IsEnabled(binding)
 	end
 
-	--- @type integer?, Binding?
-	local _, binding = FindInTableIf(self.bindings, IsEnabled)
-
+	local _, binding = Addon.TblUtil.FindByPredicate(self.bindings, IsEnabled)
 	if binding == nil then
 		return GetEntries(Utils.CreateLoadCondition(self.condition))
 	end
@@ -187,11 +185,9 @@ function Drawer:Draw()
 		return self:IsEnabled(binding)
 	end
 
-	local isAnyEnabled = FindInTableIf(self.bindings, IsEnabled) ~= nil
-
 	self.checkbox = Helpers:DrawConditionToggle(self.container, self.bindings, self.fieldName, self.condition, self.requestRedraw)
 
-	if isAnyEnabled then
+	if Addon.TblUtil.ContainsByPredicate(self.bindings, IsEnabled) then
 		--- @param binding Binding
 		--- @return string
 		local function ValueSelector(binding)

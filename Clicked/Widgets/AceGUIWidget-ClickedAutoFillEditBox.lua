@@ -107,7 +107,7 @@ end
 
 --- @param values ClickedAutoFillEditBox.Option[]
 function Methods:SetValues(values)
-	self.values = CopyTable(values)
+	self.values = Addon.TblUtil.DeepCopy(values)
 
 	if self:IsAutoCompleteBoxVisible() then
 		self:ShowPrediction()
@@ -615,7 +615,7 @@ end
 --- @param caseSensitive boolean
 --- @return number
 function Methods:ScoreMatch(input, match, caseSensitive)
-	return 1 - Addon.StringUtils:GetAverageDistance(input, match, caseSensitive)
+	return 1 - Addon.StrUtil.GetAverageDistance(input, match, caseSensitive)
 end
 
 --- Find and sort matches of the input string.

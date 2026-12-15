@@ -241,7 +241,7 @@ local config = {
 		--- @param race string
 		--- @return boolean
 		test = function(value, race)
-			return tContains(value, race)
+			return Addon.TblUtil.Contains(value, race)
 		end
 	},
 	{
@@ -282,7 +282,7 @@ local config = {
 		--- @param class string
 		--- @return boolean
 		test = function(value, class)
-			return tContains(value, class)
+			return Addon.TblUtil.Contains(value, class)
 		end
 	},
 	{
@@ -364,7 +364,7 @@ local config = {
 		--- @param spec integer
 		--- @return boolean
 		test = function(value, spec)
-			return tContains(value, spec)
+			return Addon.TblUtil.Contains(value, spec)
 		end
 	},
 	{
@@ -639,7 +639,7 @@ local config = {
 			}
 
 			for _, zone in ipairs(value) do
-				if not Addon:IsNilOrEmpty(zone.name) and tContains(zones, zone.name) ~= zone.negate then
+				if not Addon:IsNilOrEmpty(zone.name) and Addon.TblUtil.Contains(zones, zone.name) ~= zone.negate then
 					return true
 				end
 			end

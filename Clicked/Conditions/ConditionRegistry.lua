@@ -80,7 +80,7 @@ local function BuildDependencyGraph(config)
 		local dependencies = {}
 
 		for _, other in ipairs(config) do
-			if other.dependencies ~= nil and tContains(other.dependencies, condition.id) then
+			if other.dependencies ~= nil and Addon.TblUtil.Contains(other.dependencies, condition.id) then
 				table.insert(dependencies, other.id)
 			end
 		end

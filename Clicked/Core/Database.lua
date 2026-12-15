@@ -180,7 +180,7 @@ function Clicked:CreateLoadCondition(default)
 	--- @type LoadCondition<T>
 	local result = {
 		state = 0,
-		value = type(default) == "table" and CopyTable(default) or default
+		value = type(default) == "table" and Addon.TblUtil.DeepCopy(default) or default
 	}
 
 	return result
@@ -391,7 +391,7 @@ function Addon:UpdateLookupTable(obj)
 	local function UpdateLookupTable(tbl, key, value)
 		if not clean then
 			for _, array in pairs(tbl) do
-				if Addon:TableRemoveItem(array, value) then
+				if Addon.TblUtil.Remove(array, value) then
 					break
 				end
 			end
@@ -408,7 +408,7 @@ function Addon:UpdateLookupTable(obj)
 	--- @param value DataObject
 	local function DeleteFromLookupTable(tbl, value)
 		for _, array in pairs(tbl) do
-			if Addon:TableRemoveItem(array, value) then
+			if Addon.TblUtil.Remove(array, value) then
 				break
 			end
 		end
@@ -418,10 +418,10 @@ function Addon:UpdateLookupTable(obj)
 		--- @type DataObject
 		local current = table.remove(queue, 1)
 
-		if tContains(lookupTable.deleted, current.uid) then
+		if Addon.TblUtil.Contains(lookupTable.deleted, current.uid) then
 			lookupTable.uid[current.uid] = nil
 
-			Addon:TableRemoveItem(lookupTable.deleted, current.uid)
+			Addon.TblUtil.Remove(lookupTable.deleted, current.uid)
 
 			if current.type == Clicked.DataObjectType.BINDING then
 				--- @cast current Binding
@@ -556,19 +556,19 @@ function Addon:ChangeDataObjectScope(item, scope)
 		if scope == Clicked.DataObjectScope.PROFILE and current.type == Clicked.DataObjectType.GROUP then
 			--- @cast current Group
 			table.insert(Addon.db.profile.groups, current)
-			Addon:TableRemoveItem(Addon.db.global.groups, current)
+			Addon.TblUtil.Remove(Addon.db.global.groups, current)
 		elseif scope == Clicked.DataObjectScope.GLOBAL and current.type == Clicked.DataObjectType.GROUP then
 			--- @cast current Group
 			table.insert(Addon.db.global.groups, current)
-			Addon:TableRemoveItem(Addon.db.profile.groups, current)
+			Addon.TblUtil.Remove(Addon.db.profile.groups, current)
 		elseif scope == Clicked.DataObjectScope.PROFILE and current.type == Clicked.DataObjectType.BINDING then
 			--- @cast current Binding
 			table.insert(Addon.db.profile.bindings, current)
-			Addon:TableRemoveItem(Addon.db.global.bindings, current)
+			Addon.TblUtil.Remove(Addon.db.global.bindings, current)
 		elseif scope == Clicked.DataObjectScope.GLOBAL and current.type == Clicked.DataObjectType.BINDING then
 			--- @cast current Binding
 			table.insert(Addon.db.global.bindings, current)
-			Addon:TableRemoveItem(Addon.db.profile.bindings, current)
+			Addon.TblUtil.Remove(Addon.db.profile.bindings, current)
 		end
 
 		self:UpdateLookupTable(current)
@@ -669,7 +669,7 @@ function Addon:CloneDataObject(original)
 	--- @param obj T
 	--- @return T
 	local function Clone(obj)
-		local clone = CopyTable(obj)
+		local clone = Addon.TblUtil.DeepCopy(obj)
 		clone.uid = nil
 		return clone
 	end

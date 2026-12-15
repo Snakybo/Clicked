@@ -48,7 +48,7 @@ end
 --- @param original Group
 --- @return Group
 local function RegisterGroup(original)
-	local copy = CopyTable(original) --[[@as Group]]
+	local copy = Addon.TblUtil.DeepCopy(original)
 	copy.uid = nil
 
 	Addon:RegisterDataObject(copy, Clicked.DataObjectScope.PROFILE)
@@ -59,7 +59,7 @@ end
 --- @param original Binding
 --- @return Binding
 local function RegisterBinding(original)
-	local copy = CopyTable(original) --[[@as Binding]]
+	local copy = Addon.TblUtil.DeepCopy(original)
 	copy.uid = nil
 
 	Addon:RegisterDataObject(copy, Clicked.DataObjectScope.PROFILE)

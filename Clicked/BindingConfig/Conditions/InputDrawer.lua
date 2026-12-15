@@ -73,11 +73,9 @@ function Drawer:Draw()
 		Addon:ReloadBinding(binding, self.fieldName)
 	end
 
-	local isAnyEnabled = FindInTableIf(self.bindings, IsEnabled) ~= nil
-
 	self.checkbox = Helpers:DrawConditionToggle(self.container, self.bindings, self.fieldName, self.condition, self.requestRedraw)
 
-	if not isAnyEnabled then
+	if not Addon.TblUtil.ContainsByPredicate(self.bindings, IsEnabled) then
 		return
 	end
 
@@ -172,10 +170,10 @@ function Drawer:Draw()
 					return tostring(item.spellId) == text
 				end
 
-				return IsEnabled(binding) and FindInTableIf(items, IsMatchingItem) == nil
+				return IsEnabled(binding) and not Addon.TblUtil.ContainsByPredicate(items, IsMatchingItem)
 			end
 
-			local hasInvalidValue = FindInTableIf(self.bindings, HasInvalidValue) ~= nil
+			local hasInvalidValue = Addon.TblUtil.ContainsByPredicate(self.bindings, HasInvalidValue)
 
 			self.editbox = AceGUI:Create("ClickedAutoFillEditBox") --[[@as ClickedAutoFillEditBox]]
 			self.editbox:SetInputError(hasInvalidValue)

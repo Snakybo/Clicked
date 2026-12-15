@@ -134,7 +134,7 @@ local function GetSpells_TWW()
 
 		for _, i in pairs(professions) do
 			local tab = C_SpellBook.GetSpellBookSkillLineInfo(i)
-			professionsParent = professionsParent or CopyTable(tab)
+			professionsParent = professionsParent or Addon.TblUtil.DeepCopy(tab)
 			professionsParent.name = TRADE_SKILLS
 
 			for j = tab.itemIndexOffset + 1, tab.itemIndexOffset + tab.numSpellBookItems do
@@ -387,7 +387,7 @@ function Addon.SpellLibrary:GetActionBarSpells()
 			local spell = self:GetSpellById(id)
 
 			if spell ~= nil then
-				spell = CopyTable(spell)
+				spell = Addon.TblUtil.DeepCopy(spell)
 				spell.key = key
 				table.insert(result, spell)
 			end

@@ -132,7 +132,7 @@ function BindingConditionTab:GetAvailableValues(condition)
 
 				if Addon.Condition.Utils.HasEnabledFlag(load) then
 					for _, value in ipairs(Addon.Condition.Utils.UnpackLoadOption(load)) do
-						if not tContains(dependencies[i], value) then
+						if not Addon.TblUtil.Contains(dependencies[i], value) then
 							table.insert(dependencies[i], value)
 						end
 					end
@@ -141,9 +141,10 @@ function BindingConditionTab:GetAvailableValues(condition)
 		end
 	end
 
-	local result = { Addon:SafeCall(condition.drawer.availableValues, SafeUnpack(dependencies)) }
+	--- @type any[]
+	local result = { Addon:SafeCall(condition.drawer.availableValues, Addon.TblUtil.Unpack(dependencies)) }
 	table.remove(result, 1)
 
 	--- @diagnostic disable-next-line: unknown-return-type
-	return SafeUnpack(result)
+	return Addon.TblUtil.Unpack(result)
 end

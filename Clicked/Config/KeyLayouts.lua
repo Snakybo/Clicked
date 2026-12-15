@@ -53,7 +53,7 @@ local KeyButtonMixin = {}
 --- @param data KeyButtonData
 --- @return KeyButton
 function KeyButtonMixin:New(data)
-	return setmetatable(CopyTable(data), { __index = KeyButtonMixin }) --[[@as KeyButton]]
+	return setmetatable(Addon.TblUtil.DeepCopy(data), { __index = KeyButtonMixin }) --[[@as KeyButton]]
 end
 
 --- @return string

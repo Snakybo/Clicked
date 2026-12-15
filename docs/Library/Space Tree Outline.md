@@ -2,3 +2,7 @@ The order of the space tree. Drag rows in the tree to change it, or edit this li
 
 * ci-pipeline [order: auto] [icon: hammer]
 * decisions [order: auto] [icon: scale]
+* glossary [order: auto] [icon: book]
+  * action
+  * action-set
+  * key

@@ -1026,7 +1026,7 @@ function Addon:IsBindingValidForCurrentState(binding)
 			local forms = Addon:GetAvailableShapeshiftForms(form)
 
 			if #forms > 0 then
-				local active = tContains(forms, GetShapeshiftForm())
+				local active = Addon.TblUtil.Contains(forms, GetShapeshiftForm())
 
 				if active == Addon.Condition.Utils.HasNegatedFlag(form) then
 					return false

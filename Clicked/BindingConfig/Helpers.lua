@@ -263,7 +263,7 @@ function Addon.BindingConfig.Helpers:HandleWidget(widget, targets, valueSelector
 				if widget:GetMultiselect() and value[1] ~= nil then
 					for _, item in widget:IterateItems() do
 						local id = item.userdata.value --[[@as string|integer|boolean]]
-						widget:SetItemValue(id, tContains(value, id))
+						widget:SetItemValue(id, Addon.TblUtil.Contains(value, id))
 					end
 				else
 					widget:SetValue(value)
@@ -371,9 +371,7 @@ function Addon.BindingConfig.Helpers:DrawConditionToggle(container, bindings, fi
 		return Utils.HasEnabledFlag(Utils.GetLoadCondition(binding, condition))
 	end
 
-	local isAnyEnabled = FindInTableIf(bindings, IsEnabled) ~= nil
-
-	if isAnyEnabled then
+	if Addon.TblUtil.ContainsByPredicate(bindings, IsEnabled) then
 		checkbox:SetRelativeWidth(0.5)
 	else
 		checkbox:SetFullWidth(true)

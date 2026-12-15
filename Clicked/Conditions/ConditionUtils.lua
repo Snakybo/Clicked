@@ -77,7 +77,7 @@ function Addon.Condition.Utils.UnpackLoadOption(option)
 	if values == nil then
 		return {}
 	elseif type(values) == "table" then
-		return CopyTable(values)
+		return Addon.TblUtil.DeepCopy(values)
 	end
 
 	return { values }

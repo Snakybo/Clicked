@@ -43,13 +43,13 @@ local function Upgrade(db, global, from, type, cache)
 			end
 
 			if upgradeData[13].seen[binding.uid] then
-				if binding.parent == nil or FindInTableIf(db.groups, HasParent) then
+				if binding.parent == nil or Addon.TblUtil.ContainsByPredicate(db.groups, HasParent) then
 					binding.uid = Addon.db.global.nextUid
 					Addon.db.global.nextUid = binding.uid + 1
 				else
 					table.insert(orphans, i)
 				end
-			elseif binding.parent ~= nil and not FindInTableIf(db.groups, HasParent) then
+			elseif binding.parent ~= nil and not Addon.TblUtil.ContainsByPredicate(db.groups, HasParent) then
 				binding.parent = nil
 			end
 
@@ -414,7 +414,7 @@ local function Upgrade(db, global, from, type, cache)
 
 			return {
 				state = value.negated and bit.bor(FLAG_LOAD_ENABLED, FLAG_LOAD_NEGATED) or FLAG_LOAD_ENABLED,
-				value = #values == 1 and values[1] or CopyTable(values)
+				value = #values == 1 and values[1] or Addon.TblUtil.DeepCopy(values)
 			}
 		end
 
