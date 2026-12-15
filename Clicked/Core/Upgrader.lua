@@ -3,7 +3,7 @@
 --- @class Addon
 local Addon = select(2, ...)
 
-Addon.DATA_VERSION = 21
+Addon.DATA_VERSION = 22
 
 local upgradeData = {}
 
@@ -533,6 +533,21 @@ local function Upgrade(db, global, from, type, cache)
 			target.state = mask
 			target.hostility = nil
 			target.vitals = nil
+		end
+
+		for _, binding in ipairs(db.bindings) do
+			UpgradeTargetState(binding.targets.hovercast)
+
+			for _, target in ipairs(binding.targets.regular) do
+				UpgradeTargetState(target)
+			end
+		end
+	end
+
+	if from < 21 then -- 2029-11-27
+		local function UpgradeTargetState(target)
+			target.flags = target.state
+			target.state = nil
 		end
 
 		for _, binding in ipairs(db.bindings) do
