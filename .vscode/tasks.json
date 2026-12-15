@@ -1,0 +1,30 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Update libraries from latest release",
+			"detail": "Downloads the latest Clicked release from GitHub and replaces Clicked/Libs with its libraries",
+			"type": "shell",
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"linux": {
+				"options": { "shell": { "executable": "bash", "args": ["-c"] } }
+			},
+			"osx": {
+				"options": { "shell": { "executable": "bash", "args": ["-c"] } }
+			},
+			"command": "set -euo pipefail; tag=$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/Snakybo/Clicked/releases/latest); tag=$(basename \"$tag\"); echo \"Latest release: $tag\"; tmp=$(mktemp -d); trap 'rm -rf \"$tmp\"' EXIT; curl -fSL --progress-bar -o \"$tmp/release.zip\" \"https://github.com/Snakybo/Clicked/releases/download/$tag/Clicked-$tag.zip\"; unzip -q \"$tmp/release.zip\" 'Clicked/Libs/*' -d \"$tmp\"; mkdir -p Clicked/Libs; keep='|'; for src in \"$tmp\"/Clicked/Libs/*; do name=$(basename \"$src\"); keep=\"$keep$name|\"; dst=\"Clicked/Libs/$name\"; if [ -L \"$dst\" ]; then echo \"Skipped $name (symlink)\"; continue; fi; rm -rf \"$dst\"; mv \"$src\" \"$dst\"; echo \"Updated $name\"; done; for dst in Clicked/Libs/*; do name=$(basename \"$dst\"); if [ -L \"$dst\" ]; then continue; fi; case \"$keep\" in *\"|$name|\"*) ;; *) rm -rf \"$dst\"; echo \"Removed $name (not in release)\";; esac; done",
+			"windows": {
+				"options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+				"command": "$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'; $tag = (Invoke-RestMethod https://api.github.com/repos/Snakybo/Clicked/releases/latest).tag_name; Write-Host \"Latest release: $tag\"; $tmp = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid()); New-Item -ItemType Directory $tmp | Out-Null; try { Invoke-WebRequest \"https://github.com/Snakybo/Clicked/releases/download/$tag/Clicked-$tag.zip\" -OutFile \"$tmp/release.zip\"; Expand-Archive \"$tmp/release.zip\" -DestinationPath $tmp; New-Item -ItemType Directory -Force Clicked/Libs | Out-Null; $keep = (Get-ChildItem \"$tmp/Clicked/Libs\").Name; foreach ($src in Get-ChildItem \"$tmp/Clicked/Libs\") { $dst = Join-Path Clicked/Libs $src.Name; $existing = Get-Item $dst -Force -ErrorAction SilentlyContinue; if ($existing -and ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint)) { Write-Host \"Skipped $($src.Name) (symlink)\"; continue }; if ($existing) { Remove-Item -Recurse -Force $dst }; Move-Item $src.FullName $dst; Write-Host \"Updated $($src.Name)\" }; foreach ($dst in Get-ChildItem Clicked/Libs -Force) { if ($dst.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }; if ($keep -notcontains $dst.Name) { Remove-Item -Recurse -Force $dst.FullName; Write-Host \"Removed $($dst.Name) (not in release)\" } } } finally { Remove-Item -Recurse -Force $tmp }"
+			},
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"clear": true
+			}
+		}
+	]
+}
