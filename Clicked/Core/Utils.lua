@@ -323,7 +323,7 @@ function Addon:GetBindingValue(binding, short)
 
 			return C_Item.GetItemNameByID(item)
 		elseif short and type(item) == "number" then
-			if item < NUM_INVSLOTS then
+			if item >= INVSLOT_FIRST_EQUIPPED and item <= INVSLOT_LAST_EQUIPPED then
 				return tostring(item)
 			end
 
