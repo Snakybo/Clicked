@@ -34,6 +34,9 @@ Addon.BindingConfig.BindingUnitActionTab = BindingUnitActionTab
 --- @protected
 function BindingUnitActionTab:Redraw()
 	local combat = Addon.Condition.Registry:GetConditionById("combat")
+	if combat == nil then
+		return
+	end
 
 	-- combat
 	do

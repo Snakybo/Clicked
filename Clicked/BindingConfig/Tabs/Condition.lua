@@ -127,13 +127,15 @@ function BindingConditionTab:GetAvailableValues(condition)
 
 			dependencies[i] = dependencies[i] or {}
 
-			for _, binding in ipairs(self.bindings) do
-				local load = Addon.Condition.Utils.GetLoadCondition(binding, dependency)
+			if dependency ~= nil then
+				for _, binding in ipairs(self.bindings) do
+					local load = Addon.Condition.Utils.GetLoadCondition(binding, dependency)
 
-				if Addon.Condition.Utils.HasEnabledFlag(load) then
-					for _, value in ipairs(Addon.Condition.Utils.UnpackLoadOption(load)) do
-						if not Addon.TblUtil.Contains(dependencies[i], value) then
-							table.insert(dependencies[i], value)
+					if Addon.Condition.Utils.HasEnabledFlag(load) then
+						for _, value in ipairs(Addon.Condition.Utils.UnpackLoadOption(load)) do
+							if not Addon.TblUtil.Contains(dependencies[i], value) then
+								table.insert(dependencies[i], value)
+							end
 						end
 					end
 				end

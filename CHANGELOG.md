@@ -14,6 +14,10 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 
 * Add Battleground instance type to Classic Era and Forever [#326] (by [yegodfrey])
 
+### Fixed
+
+* Fix Lua error when editing talent and form conditions on Classic Era and Forever [#327]
+
 ## [v1.19.3] - 2026-12-15
 
 ### Added
@@ -2101,6 +2105,7 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 [0.4.0]: https://github.com/Snakybo/Clicked/releases/tag/0.4.0
 [0.3.0]: https://github.com/Snakybo/Clicked/releases/tag/0.3.0
 
+[#327]: https://github.com/Snakybo/Clicked/pull/327
 [#326]: https://github.com/Snakybo/Clicked/pull/326
 [#325]: https://github.com/Snakybo/Clicked/pull/325
 [#324]: https://github.com/Snakybo/Clicked/pull/324

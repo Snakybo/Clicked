@@ -148,7 +148,7 @@ function ConditionRegistry:GetConditionSets()
 end
 
 --- @param id string
---- @return Condition
+--- @return Condition?
 function ConditionRegistry:GetConditionById(id)
 	for _, set in pairs(self.registry) do
 		local condition = set.map[id]
@@ -158,5 +158,5 @@ function ConditionRegistry:GetConditionById(id)
 		end
 	end
 
-	error("Condition with ID " .. id .. " does not exist")
+	return nil
 end
