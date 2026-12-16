@@ -352,7 +352,7 @@ function BindingTargetTab:DrawTargetUnit(container, index, canDelete)
 
 				local new = Addon:GetNewBindingTargetTemplate()
 				new.unit = value
-				new.flags = last.flags
+				new.flags = last ~= nil and last.flags or 0
 
 				table.insert(binding.targets.regular, new)
 				Addon:ReloadBinding(binding)
