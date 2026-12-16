@@ -516,8 +516,7 @@ function Addon:GetNewBindingTemplate()
 				flags = 0
 			},
 			regular = {
-				unit = Addon.TargetUnit.DEFAULT,
-				flags = 0
+				Addon:GetNewBindingTargetTemplate()
 			},
 			hovercastEnabled = false,
 			regularEnabled = true

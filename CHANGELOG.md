@@ -17,6 +17,7 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 ### Fixed
 
 * Fix Lua error when editing talent and form conditions on Classic Era and Forever [#327]
+* Fix Lua error when editing binding targets on new bindings [#327] (by [yegodfrey])
 
 ## [v1.19.3] - 2026-12-15
 

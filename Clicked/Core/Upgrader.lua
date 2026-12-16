@@ -3,7 +3,7 @@
 --- @class Addon
 local Addon = select(2, ...)
 
-Addon.DATA_VERSION = 23
+Addon.DATA_VERSION = 24
 
 local upgradeData = {}
 
@@ -573,6 +573,22 @@ local function Upgrade(db, global, from, type, cache)
 				else
 					binding.parent = nil
 				end
+			end
+		end
+	end
+
+	if from < 24 then -- 2026-12-16
+		for _, binding in ipairs(db.bindings) do
+			binding.targets.regular.target = nil
+			binding.targets.regular.flags = nil
+
+			if #binding.targets.regular == 0 then
+				binding.targets.regular = {
+					{
+						unit = "DEFAULT",
+						flags = 0
+					}
+				}
 			end
 		end
 	end
