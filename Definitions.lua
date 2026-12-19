@@ -123,6 +123,7 @@
 --- @field public instanceType? LoadCondition<integer>
 --- @field public specialization? LoadCondition<integer>
 --- @field public specRole? LoadCondition<integer>
+--- @field public talentGroup? LoadCondition<integer>
 --- @field public groupRole? LoadCondition<integer>
 --- @field public zoneName? LoadCondition<ZoneNameValue>
 --- @field public talent? LoadCondition<TalentValue[]>
