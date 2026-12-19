@@ -404,6 +404,37 @@ local config = {
 		end
 	},
 	{
+		id = "talentGroup",
+		--- @type SelectDrawerConfig
+		drawer = {
+			type = "select",
+			label = "Talent group",
+			--- @return table<integer, string>, integer[]
+			availableValues = function()
+				return {
+					[1] = Addon.L["Primary"],
+					[2] = Addon.L["Secondary"]
+				}, { 1, 2 }
+			end
+		},
+		disabled = Addon:IsStandard() or C_SpecializationInfo.GetActiveSpecGroup == nil,
+		--- @return integer
+		init = function()
+			return C_SpecializationInfo.GetActiveSpecGroup() or 1
+		end,
+		testOnEvents = { "ACTIVE_TALENT_GROUP_CHANGED", "ActiveTalentsChanged" },
+		--- @return integer
+		state = function()
+			return C_SpecializationInfo.GetActiveSpecGroup()
+		end,
+		--- @param value integer[]
+		--- @param group integer
+		--- @return boolean
+		test = function(value, group)
+			return value[1] == group
+		end
+	},
+	{
 		id = "talent",
 		drawer = {
 			type = "talent",

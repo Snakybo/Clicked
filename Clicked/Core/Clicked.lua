@@ -260,6 +260,12 @@ local function RUNE_UPDATED()
 	Addon:ReloadBindings("RUNE_UPDATED")
 end
 
+local function ACTIVE_TALENT_GROUP_CHANGED()
+	Clicked:LogTrace("Received event {eventName}", "ACTIVE_TALENT_GROUP_CHANGED")
+
+	Addon:ReloadBindings("ACTIVE_TALENT_GROUP_CHANGED")
+end
+
 local function HOUSE_EDITOR_MODE_CHANGED()
 	Clicked:LogTrace("Received event {eventName}", "HOUSE_EDITOR_MODE_CHANGED")
 
@@ -304,6 +310,7 @@ local function UpdateEventHooks(self, method)
 	method(self, "PLAYER_REGEN_ENABLED", PLAYER_REGEN_ENABLED)
 	method(self, "PLAYER_ENTERING_WORLD", PLAYER_ENTERING_WORLD)
 	method(self, "RUNE_UPDATED", RUNE_UPDATED)
+	method(self, "ACTIVE_TALENT_GROUP_CHANGED", ACTIVE_TALENT_GROUP_CHANGED)
 	method(self, "PLAYER_FOCUS_CHANGED", PLAYER_FOCUS_CHANGED)
 	method(self, "PLAYER_FLAGS_CHANGED", PLAYER_FLAGS_CHANGED)
 	method(self, "PLAYER_LEVEL_CHANGED", PLAYER_LEVEL_CHANGED)
